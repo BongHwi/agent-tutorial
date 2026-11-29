@@ -7,7 +7,10 @@ import csv
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
@@ -101,7 +104,43 @@ def check_moves(root, expected, actual):
         except (SyntaxError, UnicodeDecodeError, ValueError) as exc:
             detail = f"not valid Python: {exc}"
     out.append(("undo.py", ok, detail))
+    if ok:
+        out.append(undo_dry_run(root, expected))
     return out
+
+
+def undo_dry_run(root, expected):
+    """Run undo.py on a temporary copy of DIR (the real folder is not touched).
+
+    PASS when every file is back at its original path with the same content
+    and no empty folders are left behind (git status cannot show those).
+    """
+    label = "undo dry run / undo 試運転"
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "m2"
+        shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git"))
+        try:
+            r = subprocess.run([sys.executable, "undo.py"], cwd=copy, capture_output=True,
+                               text=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            return (label, False, "undo.py did not finish within 60 s / 60秒以内に終わりません")
+        if r.returncode != 0:
+            last = (r.stderr or r.stdout).strip().splitlines()[-1:] or ["(no output)"]
+            return (label, False, f"undo.py exited with {r.returncode}: {last[0]}")
+        after = scan(copy)
+        want = {e.orig: hashlib.sha256(e.data).hexdigest() for e in expected}
+        wrong = sorted(o for o, h in want.items() if after.get(o) != h)
+        extra = sorted(set(after) - set(want))
+        if wrong or extra:
+            names = (wrong + extra)[:3]
+            return (label, False, f"{len(wrong)} files not restored, {len(extra)} unexpected "
+                                  f"/ 元に戻らないファイル: {', '.join(names)}")
+        empty = sorted(d.relative_to(copy).as_posix() for d in copy.rglob("*")
+                       if d.is_dir() and not any(d.iterdir()))
+        if empty:
+            return (label, False, f"{len(empty)} empty folders left after undo / undo 後に空フォルダが残っています: "
+                                  f"{', '.join(empty[:3])}")
+    return (label, True, f"all {len(want)} files restored, no empty folders left")
 
 
 TABLE_ROWS = ["read-only / never", "read-only / on-request",

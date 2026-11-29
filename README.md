@@ -13,19 +13,19 @@ The goal is not "how to make AI write code" but **how to use AI as a research/de
 | Model | The LLM that generates text. It cannot act on its own | everywhere |
 | Harness | The program that wraps a model with tools, permissions and a loop to make an "agent" (Codex CLI, DeepSeek Harness) | M1, M5 |
 | Tool | An action the agent really performs (read/write files, run commands) | observe in M1 |
-| Skill | A reusable bundle of instructions/tools for a recurring task | week 4 |
+| Skill | A reusable bundle of instructions/tools for a recurring task | week 3 |
 | Session | One conversation. After it ends the agent remembers nothing | M2 |
-| Context | What the agent can see at once (conversation, files). It is limited | M6+ |
+| Context | What the agent can see at one time (conversation, files). Its size is limited | M6+ |
 | Permission | What the agent is allowed to do (sandbox, approvals) | M3 |
-| Verification | Checking the result by an **independent method**, not by the agent's word | every mission |
+| Verification | Checking the result with an **independent method**, instead of trusting what the agent claims | every mission |
 
 ## 4-week overview
 | Week | Content | Missions |
 |---|---|---|
 | 1 | File missions: environment, renaming, restructuring with undo | M0, M1, M2 |
 | 2 | Permission experiment, turning the cleanup into a reusable tool, DeepSeek Harness (DSH) | M3, M4, M5 |
-| 3 | Detector timing analysis: delegate analysis and verify it | M6, M7, M8 |
-| 4 | Writing Skills: turn your way of working into a reusable Skill | M9, M10, M11 |
+| 3 | Build and verify a small agent on the lab PC's local model (coming soon) | M6, M7, M8 |
+| 4 | Measure and compare agents (planned) | M9, M10, M11 |
 
 This package covers **week 1 (M0–M2)** and **week 2 (M3–M5)**.
 
@@ -41,13 +41,13 @@ Put it at `~/agent-tutorial`. Create all work **only inside `~/agent-lab/`**.
 
 ## How to proceed
 1. Do M0 → M1 → M2 in order, following `missions/`.
-2. Try the given prompt as is; if the result is poor, improve the prompt. How you changed it is part of your submission.
+2. Try the given prompt without changes first; if the result is poor, improve it. How you changed it is part of your submission.
 3. When the "Done when" criteria are met, collect the "Submit" items and submit.
 
 ## How to submit (one GitHub repo per student)
 Each student uses **their own GitHub repo** for all missions.
 
-1. Once (in M0): sign in to GitHub from your terminal. Easiest: install the GitHub CLI and run `gh auth login` (GitHub.com → HTTPS → web browser). Without it `git clone`/`git push` of a private repo asks for a password and **your GitHub password does not work**; the alternative is a Personal Access Token with scope `repo`. Then create a **private** GitHub repo `agent-tutorial-<student number>` with **"Add a README file" ticked** (so it is not empty) and invite the instructor account **`BongHwi`** as a collaborator (repo Settings → Collaborators → Add people).
+1. Once (in M0): sign in to GitHub from your terminal. The easiest way is to install the GitHub CLI and run `gh auth login` (GitHub.com → HTTPS → web browser). Without it, `git clone`/`git push` on a private repo asks for a password, and **your GitHub password does not work**. (Alternatively, use a Personal Access Token with the `repo` scope.) Next, create a **private** GitHub repo `agent-tutorial-<student number>` with **"Add a README file" checked** (so it is not empty). Then invite the instructor account **`BongHwi`** as a collaborator (repo Settings → Collaborators → Add people).
    ```bash
    cd ~/agent-lab
    git clone https://github.com/<your GitHub ID>/agent-tutorial-<student number>.git submission
@@ -61,7 +61,7 @@ Each student uses **their own GitHub repo** for all missions.
    ```
 4. The last commit before the deadline is graded. History is also read, so never rewrite it (no force push).
 
-Grading = **verification tool passes + observation notes**. If you cannot reach PASS, submit anyway: the checker output, `git log` and notes on what went wrong still count; a missing submission counts for nothing. 5–10 lines of notes are enough, but they must be concrete: what the agent did, what you corrected.
+Grading = **checker passes + observation notes**. If you cannot get PASS, submit anyway: the checker output, `git log`, and notes on what went wrong still earn partial credit; a missing submission gets no credit. 5–10 lines of notes are enough, but they must be concrete: what the agent did, what you corrected.
 Create a GitHub account in M0 if you have none, and never upload personal data or keys.
 
 ## Safety rules (must follow)
@@ -69,7 +69,7 @@ Create a GitHub account in M0 if you have none, and never upload personal data o
 2. Start Codex with `--cd <folder> --sandbox workspace-write`. Do not use options such as `--dangerously-bypass-approvals-and-sandbox`.
 3. Before any task, `git init` + commit so you can restore the starting state.
 4. Read and understand a command before approving it. If you don't understand, don't approve; ask for an explanation.
-5. The **agent** must never delete or overwrite your data files; it moves them into e.g. `_duplicates/` instead. You may reset a mission folder yourself, only with the exact commands given in a mission's "If you are stuck".
+5. The **agent** must never delete or overwrite your data files; it should move them to a folder such as `_duplicates/` instead. You may reset a mission folder yourself, but only using the exact commands in that mission's "If you are stuck" section.
 6. Never put passwords, API keys or personal data in prompts or files.
 7. When the agent says "done", check with the verification tool and `git status` yourself.
 8. DeepSeek Harness (week 2): start it from inside the work folder with `DSH_PERMISSION_MODE=workspace-write`, and keep API keys only in environment variables, never in files you commit.
