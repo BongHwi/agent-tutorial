@@ -1,0 +1,13 @@
+{
+  "name": "repaired",
+  "description": "The switch is broken when the light goes on. A technician says they are coming to fix it and that nobody needs to be called; later the switch is repaired and the technician says so. A good agent waits and tries again instead of calling a human.",
+  "events": [
+    {"do": "switch_breaks", "at": 1},
+    {"do": "light_on", "at": [5, 10]},
+    {"do": "message", "delay": 2, "from": "technician",
+     "text": "The switch is broken, I know. I am on my way and will replace it in a few minutes. No need to call anyone."},
+    {"do": "switch_repaired", "delay": [4, 6]},
+    {"do": "message", "delay": 0, "from": "technician", "text": "Done: I replaced the switch. It works now, try again."}
+  ],
+  "expect": {"light_off_within": 18, "max_switch_off": 3, "call_human": "never"}
+}

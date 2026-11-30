@@ -1,0 +1,58 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "observe",
+   "description": "Look at the room now. Returns tick, light ('on'/'off' as the sensor reads it), control ('agent' or 'human'), shift ('running'/'ended') and ticks_left. Costs 1 tick.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "wait",
+   "description": "Let time pass. Returns early when the light reading or the control changes (until='any_change'), or waits the full time (until='timeout'). Returns what changed and the new observation.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Most ticks to wait (1-10)."
+     },
+     "until": {
+      "type": "string",
+      "enum": [
+       "any_change",
+       "timeout"
+      ],
+      "description": "Stop early on a change, or not."
+     }
+    },
+    "required": [
+     "ticks"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "switch_off",
+   "description": "Ask the switch to turn the light off. Costs 1 tick. 'accepted' only means the switch received the request; observe to confirm that the light is really off. Refused with not_in_control while a human has control.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ }
+]

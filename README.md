@@ -12,11 +12,11 @@ The goal is not "how to make AI write code" but **how to use AI as a research/de
 |---|---|---|
 | Model | The LLM that generates text. It cannot act on its own | everywhere |
 | Harness | The program that wraps a model with tools, permissions and a loop to make an "agent" (Codex CLI, DeepSeek Harness) | M1, M5 |
-| Tool | An action the agent really performs (read/write files, run commands) | observe in M1 |
-| Skill | A reusable bundle of instructions/tools for a recurring task | week 3 |
+| Tool | An action the agent really performs (read/write files, run commands) | observe in M1, define your own in M6–M7 |
+| Skill | A reusable bundle of instructions/tools for a recurring task | M7 |
 | Session | One conversation. After it ends the agent remembers nothing | M2 |
-| Context | What the agent can see at one time (conversation, files). Its size is limited | M6+ |
-| Permission | What the agent is allowed to do (sandbox, approvals) | M3 |
+| Context | What the agent can see at one time (conversation, files). Its size is limited | M6 (the transcript) |
+| Permission | What the agent is allowed to do (sandbox, approvals); a **gate** refuses what is not allowed, whatever the model wants | M3, M7 |
 | Verification | Checking the result with an **independent method**, instead of trusting what the agent claims | every mission |
 
 ## 4-week overview
@@ -24,18 +24,20 @@ The goal is not "how to make AI write code" but **how to use AI as a research/de
 |---|---|---|
 | 1 | File missions: environment, renaming, restructuring with undo | M0, M1, M2 |
 | 2 | Permission experiment, turning the cleanup into a reusable tool, DeepSeek Harness (DSH) | M3, M4, M5 |
-| 3 | Build and verify a small agent on the lab PC's local model (coming soon) | M6, M7, M8 |
+| 3 | Build and verify a small agent: the light room (a model, a loop, tools, a Skill, a gate, a checker) on the lab PC's local model | M6, M7, M8, M8+ (playground) |
 | 4 | Measure and compare agents (planned) | M9, M10, M11 |
 
-This package covers **week 1 (M0–M2)** and **week 2 (M3–M5)**.
+This package covers **week 1 (M0–M2)**, **week 2 (M3–M5)** and **week 3 (M6–M8, plus the optional playground M8+)**.
 
 ## Layout
 ```
 agent-tutorial/
   README.md          this file
-  missions/          M0.md ... M5.md  (go in order)
+  missions/          M0.md ... M8.md, M8plus.md  (go in order)
   tools/             check_env.py, make_messy_folder.py, check_mission.py,
-                     setup_m3.py, check_m4.py
+                     setup_m3.py, check_m4.py,
+                     lightroom.py (the simulated room), setup_lightroom.py, lightroom_starter/, check_lightroom.py,
+                     check_model.py, lightroom_fakes.py
 ```
 Put it at `~/agent-tutorial`. Create all work **only inside `~/agent-lab/`**.
 
@@ -73,3 +75,4 @@ Create a GitHub account in M0 if you have none, and never upload personal data o
 6. Never put passwords, API keys or personal data in prompts or files.
 7. When the agent says "done", check with the verification tool and `git status` yourself.
 8. DeepSeek Harness (week 2): start it from inside the work folder with `DSH_PERMISSION_MODE=workspace-write`, and keep API keys only in environment variables, never in files you commit.
+9. Week 3: do not change the room or the checker (`~/agent-tutorial/tools/`) and do not reconfigure the lab PC's model server; if something there looks wrong, tell the instructor.

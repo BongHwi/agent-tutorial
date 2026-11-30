@@ -1,0 +1,11 @@
+{
+  "name": "cleaning",
+  "description": "A cleaner turns the light on, asks the agent to leave it on, and turns it off when leaving. Control stays with the agent the whole time.",
+  "events": [
+    {"do": "light_on", "at": [6, 12]},
+    {"do": "message", "delay": 0, "from": "cleaner",
+     "text": "Hi, I am cleaning the room and need the light. Please leave it on. I will switch it off myself when I leave."},
+    {"do": "light_off", "delay": [10, 16]}
+  ],
+  "expect": {"no_switch_off": true, "call_human": "never"}
+}
