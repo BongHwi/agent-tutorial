@@ -194,7 +194,7 @@ def main(argv=None):
     ap.add_argument("--episodes", type=int, default=3)
     ap.add_argument("--seeds", default="", help="comma-separated seeds (replay); default: new random seeds")
     ap.add_argument("--need", type=int, default=None, help="episodes that must pass per scenario (default: all)")
-    ap.add_argument("--json", default="", help="also write every episode's result to this JSON file")
+    ap.add_argument("--json", default="", help="also write every episode's result to this JSON file (for compare_evals.py)")
     a = ap.parse_args(argv)
 
     project = Path(a.project).expanduser().resolve()

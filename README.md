@@ -25,19 +25,20 @@ The goal is not "how to make AI write code" but **how to use AI as a research/de
 | 1 | File missions: environment, renaming, restructuring with undo | M0, M1, M2 |
 | 2 | Permission experiment, turning the cleanup into a reusable tool, DeepSeek Harness (DSH) | M3, M4, M5 |
 | 3 | Build and verify a small agent: the light room (a model, a loop, tools, a Skill, a gate, a checker) on the lab PC's local model | M6, M7, M8, M8+ (playground) |
-| 4 | Measure and compare agents (planned) | M9, M10, M11 |
+| 4 | Measure and compare agents: a frozen evaluation set with error bars, a fast decision model vs an LLM in a game that does not wait, rules given only as text, two agents with split roles | M9, M10, M11 (optional) |
 
-This package covers **week 1 (M0–M2)**, **week 2 (M3–M5)** and **week 3 (M6–M8, plus the optional playground M8+)**.
+This package covers **week 1 (M0–M2)**, **week 2 (M3–M5)** and **week 3 (M6–M8, plus the optional playground M8+)** and **week 4 (M9, M10, plus the optional M11)**.
 
 ## Layout
 ```
 agent-tutorial/
   README.md          this file
-  missions/          M0.md ... M8.md, M8plus.md  (go in order)
+  missions/          M0.md ... M11.md, M8plus.md  (go in order)
   tools/             check_env.py, make_messy_folder.py, check_mission.py,
                      setup_m3.py, check_m4.py,
                      lightroom.py (the simulated room), setup_lightroom.py, lightroom_starter/, check_lightroom.py,
-                     check_model.py, lightroom_fakes.py
+                     check_model.py, lightroom_fakes.py,
+                     compare_evals.py, dodge.py (the dodge game), dodge_brains/
 ```
 Put it at `~/agent-tutorial`. Create all work **only inside `~/agent-lab/`**.
 
